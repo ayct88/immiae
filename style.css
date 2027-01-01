@@ -489,3 +489,20 @@ body.lb-open { overflow: hidden; }
 }
 .lb-prev { left: 6px; }
 .lb-next { right: 6px; }
+
+/* ── 모바일 가로폭 최대 활용 (2027-01-02) ── */
+body { font-size: 15.5px; }
+.section { padding: 28px 12px 2px; }
+.card { padding: 16px 14px; }
+.affil-list { padding: 4px 14px; }
+.affil-list li { padding: 8px 0 8px 18px; font-size: 15px; line-height: 1.45; }
+.affil-list li::before { top: 1.05em; width: 7px; height: 7px; }
+.chips { gap: 6px; }
+.chips-audience { margin-bottom: 16px; }
+.chip { padding: 5px 10px; font-size: 14px; }
+.hero-intro { max-width: none; font-size: 15.5px; padding: 0 12px; }
+.hero-nav { gap: 6px; padding: 0 10px; }
+.hero-nav a { flex: 1 1 0; min-width: 0; padding: 10px 4px; font-size: 14.5px; white-space: nowrap; text-align: center; }
+.months { padding: 4px 12px 10px; }
+.month { grid-template-columns: 40px 1fr; gap: 6px; padding: 9px 0; }
+.m-item { font-size: 14px; padding: 2px 0 3px; }
