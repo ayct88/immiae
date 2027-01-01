@@ -506,3 +506,19 @@ body { font-size: 15.5px; }
 .months { padding: 4px 12px 10px; }
 .month { grid-template-columns: 40px 1fr; gap: 6px; padding: 9px 0; }
 .m-item { font-size: 14px; padding: 2px 0 3px; }
+
+/* ── 출강 이력 연도 탭 (2027-01-02) ── */
+.hero-intro { white-space: pre-line; }
+.year-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.year-tabs::-webkit-scrollbar { display: none; }
+.year-tab { flex: 0 0 auto; border: 1px solid #d9cfbf; background: #fffdf8; color: #1b2a4a; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.year-tab small { margin-left: 5px; font-size: 12px; font-weight: 600; color: #a08558; }
+.year-tab.on { background: #1b2a4a; color: #fff; border-color: #1b2a4a; }
+.year-tab.on small { color: #e8cfa0; }
+.year-panel { padding: 4px 0; }
+.more-months > summary { list-style: none; cursor: pointer; text-align: center; margin: 8px auto 4px; padding: 9px 0; border-radius: 10px; background: #f3ece0; color: #1b2a4a; font-weight: 700; font-size: 14.5px; }
+.more-months > summary::-webkit-details-marker { display: none; }
+.more-months .lbl-close { display: none; }
+.more-months[open] .lbl-open { display: none; }
+.more-months[open] .lbl-close { display: inline; }
+.more-months[open] > summary { order: 2; }

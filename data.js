@@ -26,7 +26,7 @@ const SITE = {
   profile: {
     name: "임미애",
     title: "심리상담·교육 전문가",
-    intro: "집단·개인상담 · 예방교육 · 관계회복 상담과 강의",
+    intro: "집단·개인상담 · 예방교육 · 관계회복\n상담과 강의",
     photo: "profile.jpg",
     // 카카오톡 공유 미리보기 (og)
     ogTitle: "심리상담·교육 전문가 임미애",

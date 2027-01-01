@@ -41,23 +41,28 @@
     }
     return '<li class="m-item"><span class="m-title">' + esc(it.title) + "</span>" + place + range + "</li>";
   };
-  $("historyList").innerHTML = years
-    .map((y, idx) => {
-      const groups = {};
-      (y.items || []).forEach((it) => { const k = monthOf(it.period); (groups[k] = groups[k] || []).push(it); });
-      const months = Object.keys(groups).map(Number).sort((a, b) => b - a);
-      const body = months
-        .map((m) =>
-          '<div class="month"><div class="month-label">' + (m ? m + "월" : "") + '</div><ul class="month-list">' +
-          groups[m].map(renderItem).join("") + "</ul></div>")
-        .join("");
-      return (
-        '<details class="year"' + (idx === 0 ? " open" : "") + ">" +
-        '<summary><span>' + esc(y.year) + '년</span><span class="chev" aria-hidden="true"></span></summary>' +
-        '<div class="months">' + body + "</div></details>"
-      );
-    })
-    .join("");
+  // 연도 탭: 한 번에 한 해만 보여 주고, 연도가 늘어나면 탭 줄이 옆으로 넘어갑니다.
+  const yearBody = (y) => {
+    const groups = {};
+    (y.items || []).forEach((it) => { const k = monthOf(it.period); (groups[k] = groups[k] || []).push(it); });
+    const months = Object.keys(groups).map(Number).sort((a, b) => b - a);
+    const html = months.map((m) =>
+      '<div class="month"><div class="month-label">' + (m ? m + "월" : "") + '</div><ul class="month-list">' +
+      groups[m].map(renderItem).join("") + "</ul></div>");
+    if (html.length <= 4) return html.join("");
+    return html.slice(0, 4).join("") +
+      '<details class="more-months"><summary><span class="lbl-open">이전 달 더 보기 ▾</span><span class="lbl-close">접기 ▴</span></summary>' +
+      html.slice(4).join("") + "</details>";
+  };
+  $("historyList").innerHTML =
+    '<div class="year-tabs" role="tablist">' +
+    years.map((y, i) => '<button type="button" role="tab" class="year-tab' + (i === 0 ? " on" : "") + '" data-i="' + i + '">' + esc(y.year) + '<small>' + (y.items || []).length + "</small></button>").join("") +
+    '</div><div class="year-panel card"><div class="months" id="yearPanel">' + (years[0] ? yearBody(years[0]) : "") + "</div></div>";
+  document.querySelectorAll(".year-tab").forEach((b) =>
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".year-tab").forEach((x) => x.classList.toggle("on", x === b));
+      $("yearPanel").innerHTML = yearBody(years[+b.dataset.i]);
+    }));
 
   // 강의 의뢰 버튼
   const c = SITE.contact || {};
