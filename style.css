@@ -1,0 +1,491 @@
+/* 임미애 소개 페이지 스타일 — 모바일 우선 */
+:root {
+  --navy: #1b2a4a;
+  --navy-2: #2a3d66;
+  --ink: #1f2733;
+  --muted: #6b655c;
+  --cream: #f7f2ea;
+  --cream-2: #efe6d8;
+  --card: #fffdf9;
+  --line: #e7ddcf;
+  --accent: #b08a55;
+  --accent-soft: #f1e6d3;
+  --kakao: #fee500;
+  --radius: 20px;
+  --shadow: 0 6px 24px rgba(27, 42, 74, 0.07);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+a { color: inherit; text-decoration: none; }
+
+.page {
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--cream);
+  min-height: 100vh;
+}
+
+/* ── 첫 화면 ── */
+.hero {
+  background: linear-gradient(180deg, var(--navy) 0%, #22345a 100%);
+  color: #fff;
+  text-align: center;
+  padding: 48px 24px 40px;
+  border-radius: 0 0 32px 32px;
+}
+.hero-photo {
+  width: 168px;
+  height: 168px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 6px rgba(176, 138, 85, 0.55), 0 12px 30px rgba(0, 0, 0, 0.25);
+  background: #e9dccb;
+}
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+.hero-eyebrow {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #e3c99f;
+}
+.hero-name {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+  line-height: 1.2;
+}
+.hero-intro {
+  margin: 14px auto 0;
+  max-width: 320px;
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.88);
+}
+.hero-nav {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 26px;
+}
+.hero-nav a {
+  min-width: 128px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+.hero-nav a.primary {
+  background: #e3c99f;
+  border-color: #e3c99f;
+  color: var(--navy);
+}
+
+/* ── 섹션 공통 ── */
+.section { padding: 40px 20px 4px; }
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 4px 16px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+.section-head h2::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 22px;
+  margin-right: 10px;
+  border-radius: 3px;
+  background: var(--accent);
+  vertical-align: -3px;
+}
+.badge {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 20px;
+}
+
+/* ── 소속·자격 ── */
+.affil-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.affil-list li {
+  position: relative;
+  padding: 13px 0 13px 22px;
+  font-size: 17px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+.affil-list li:last-child { border-bottom: 0; }
+.affil-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 1.25em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ── 강의 전문 분야 ── */
+.sub-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips-audience { margin-bottom: 22px; }
+.chip {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.chips-audience .chip {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.chip.feature {
+  background: var(--accent-soft);
+  border-color: #e0cba8;
+  color: #5b4526;
+  font-weight: 700;
+}
+
+/* ── 출강 이력 ── */
+.year {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.year > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  background: var(--cream-2);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.year > summary::-webkit-details-marker { display: none; }
+.year .year-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: #5b4526;
+  background: var(--accent-soft);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.year .chev {
+  margin-left: auto;
+  width: 10px;
+  height: 10px;
+  border-right: 2.5px solid var(--navy);
+  border-bottom: 2.5px solid var(--navy);
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+  margin-top: -5px;
+}
+.year[open] .chev { transform: rotate(-135deg); margin-top: 5px; }
+
+.hist-list { list-style: none; margin: 0; padding: 4px 18px 8px; }
+.hist-item {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  padding: 14px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.hist-item:last-child { border-bottom: 0; }
+.hist-period {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  padding-top: 2px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hist-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.hist-place {
+  margin-top: 3px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.schools { margin-top: 6px; }
+.schools > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--navy);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+.schools > summary::-webkit-details-marker { display: none; }
+.schools > summary .lbl-close { display: none; }
+.schools[open] > summary .lbl-open { display: none; }
+.schools[open] > summary .lbl-close { display: inline; }
+.school-list {
+  list-style: none;
+  margin: 10px 0 2px;
+  padding: 10px 12px;
+  background: var(--cream);
+  border-radius: 12px;
+  columns: 1;
+  column-gap: 10px;
+  font-size: 14.5px;
+  color: #4a463f;
+}
+.school-list li { break-inside: avoid; padding: 2px 0; }
+.school-list li::before { content: "· "; color: var(--accent); }
+
+/* ── 강의 의뢰 ── */
+.contact-lead { margin: -4px 4px 16px; color: var(--muted); font-size: 16px; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.contact-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 96px;
+  padding: 14px 10px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.contact-btn .ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: #fff;
+  margin-bottom: 2px;
+}
+.contact-btn .ico svg { width: 21px; height: 21px; }
+.contact-btn .lbl { font-size: 18px; font-weight: 800; color: var(--navy); }
+.contact-btn .val { font-size: 13.5px; color: var(--muted); }
+.contact-btn.kakao .ico { background: var(--kakao); color: #3c1e1e; }
+.contact-btn.blog { grid-column: 1 / -1; flex-direction: row; min-height: 68px; gap: 12px; background: var(--navy); border-color: var(--navy); }
+.contact-btn.blog .ico { background: #03c75a; margin: 0; }
+.contact-btn.blog .lbl { color: #fff; }
+.contact-btn.blog .val { color: rgba(255, 255, 255, 0.75); }
+.example-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #fbe3df;
+  color: #b3402f;
+}
+.contact-note { margin: 14px 4px 0; font-size: 14px; color: var(--muted); }
+
+/* ── 푸터 ── */
+.footer {
+  margin-top: 44px;
+  padding: 26px 20px 34px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+/* 아주 좁은 화면 */
+@media (max-width: 350px) {
+  .hist-item { grid-template-columns: 80px 1fr; gap: 8px; }
+  .hero-name { font-size: 36px; }
+}
+
+/* 데스크톱에서도 모바일 폭 유지 */
+@media (min-width: 560px) {
+  body { background: #e9e1d4; }
+  .page { box-shadow: 0 0 40px rgba(27, 42, 74, 0.12); }
+}
+
+/* 월별 출강 이력 */
+.months { padding: 6px 18px 12px; }
+.month { display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(27,42,74,.08); }
+.month:last-child { border-bottom: 0; }
+.month-label { font-weight: 800; color: #b08a4e; font-size: 15px; padding-top: 1px; }
+.month-list { list-style: none; margin: 0; padding: 0; }
+.m-item { padding: 3px 0 5px; line-height: 1.5; font-size: 14.5px; }
+.m-item::before { content: "·"; color: #b08a4e; font-weight: 800; margin-right: 6px; }
+.m-title { font-weight: 700; color: #1b2a4a; }
+.m-place { color: #6b6f7a; font-size: 13px; margin-left: 6px; }
+.m-place::before { content: "| "; color: #c9c3b6; }
+.m-range { display: inline-block; margin-left: 6px; font-size: 11.5px; color: #8a7a5c; background: #f3ecdf; border-radius: 6px; padding: 0 6px; }
+.m-item .schools { display: inline-block; margin-left: 6px; }
+
+.hist-note { margin: 0 2px 14px; font-size: 13.5px; line-height: 1.65; color: #6b6f7a; }
+
+
+/* ── 활동 사진 ── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (min-width: 480px) {
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.gallery-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--cream-2);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow);
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+body.lb-open { overflow: hidden; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(16, 24, 42, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 44px 28px;
+}
+.lightbox[hidden] { display: none; }
+.lb-figure {
+  margin: 0;
+  max-width: min(920px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.lb-figure img {
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  border-radius: 12px;
+  display: block;
+  object-fit: contain;
+}
+.lb-figure figcaption {
+  color: #f7f2ea;
+  font-size: 15px;
+  text-align: center;
+  line-height: 1.45;
+}
+.lb-close, .lb-nav {
+  position: absolute;
+  border: 0;
+  background: rgba(255, 253, 249, 0.14);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 999px;
+}
+.lb-close {
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  font-size: 28px;
+  line-height: 1;
+}
+.lb-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  font-size: 30px;
+  line-height: 1;
+}
+.lb-prev { left: 6px; }
+.lb-next { right: 6px; }
