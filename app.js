@@ -41,28 +41,21 @@
     }
     return '<li class="m-item"><span class="m-title">' + esc(it.title) + "</span>" + place + range + "</li>";
   };
-  // 연도 탭: 한 번에 한 해만 보여 주고, 연도가 늘어나면 탭 줄이 옆으로 넘어갑니다.
-  const yearBody = (y) => {
-    const groups = {};
-    (y.items || []).forEach((it) => { const k = monthOf(it.period); (groups[k] = groups[k] || []).push(it); });
-    const months = Object.keys(groups).map(Number).sort((a, b) => b - a);
-    const html = months.map((m) =>
-      '<div class="month"><div class="month-label">' + (m ? m + "월" : "") + '</div><ul class="month-list">' +
-      groups[m].map(renderItem).join("") + "</ul></div>");
-    if (html.length <= 4) return html.join("");
-    return html.slice(0, 4).join("") +
-      '<details class="more-months"><summary><span class="lbl-open">이전 달 더 보기 ▾</span><span class="lbl-close">접기 ▴</span></summary>' +
-      html.slice(4).join("") + "</details>";
-  };
-  $("historyList").innerHTML =
-    '<div class="year-tabs" role="tablist">' +
-    years.map((y, i) => '<button type="button" role="tab" class="year-tab' + (i === 0 ? " on" : "") + '" data-i="' + i + '">' + esc(y.year) + '<small>' + (y.items || []).length + "</small></button>").join("") +
-    '</div><div class="year-panel card"><div class="months" id="yearPanel">' + (years[0] ? yearBody(years[0]) : "") + "</div></div>";
-  document.querySelectorAll(".year-tab").forEach((b) =>
-    b.addEventListener("click", () => {
-      document.querySelectorAll(".year-tab").forEach((x) => x.classList.toggle("on", x === b));
-      $("yearPanel").innerHTML = yearBody(years[+b.dataset.i]);
-    }));
+  // 연도 표시 없이 월별 목록으로만 (최신순). 4개월 이후는 '이전 달 더 보기'로 접힘.
+  const groups = {};
+  years.forEach((y) => (y.items || []).forEach((it) => {
+    const k = (parseInt(y.year, 10) || 0) * 100 + monthOf(it.period);
+    (groups[k] = groups[k] || []).push(it);
+  }));
+  const keys = Object.keys(groups).map(Number).sort((a, b) => b - a);
+  const html = keys.map((k) =>
+    '<div class="month"><div class="month-label">' + (k % 100 ? (k % 100) + "월" : "") + '</div><ul class="month-list">' +
+    groups[k].map(renderItem).join("") + "</ul></div>");
+  const body = html.length <= 4 ? html.join("") :
+    html.slice(0, 4).join("") +
+    '<details class="more-months"><summary><span class="lbl-open">이전 달 더 보기 ▾</span><span class="lbl-close">접기 ▴</span></summary>' +
+    html.slice(4).join("") + "</details>";
+  $("historyList").innerHTML = '<div class="year-panel card"><div class="months">' + body + "</div></div>";
 
   // 강의 의뢰 버튼
   const c = SITE.contact || {};
