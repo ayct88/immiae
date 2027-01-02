@@ -53,7 +53,7 @@
     groups[k].map(renderItem).join("") + "</ul></div>");
   const body = html.length <= 4 ? html.join("") :
     html.slice(0, 4).join("") +
-    '<details class="more-months"><summary><span class="lbl-open">이전 달 더 보기 ▾</span><span class="lbl-close">접기 ▴</span></summary>' +
+    '<details class="more-months"><summary><span class="lbl-open">더보기 ▾</span><span class="lbl-close">접기 ▴</span></summary>' +
     html.slice(4).join("") + "</details>";
   $("historyList").innerHTML = '<div class="year-panel card"><div class="months">' + body + "</div></div>";
 
