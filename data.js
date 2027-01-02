@@ -25,11 +25,11 @@ const SITE = {
   // ── 기본 소개 (첫 화면) ─────────────────────────────
   profile: {
     name: "임미애",
-    title: "심리상담·교육 전문가",
+    title: "심리상담·교육 및 강의 전문가",
     intro: "집단·개인상담 · 예방교육 · 관계회복\n상담과 강의",
     photo: "profile.jpg",
     // 카카오톡 공유 미리보기 (og)
-    ogTitle: "심리상담·교육 전문가 임미애",
+    ogTitle: "심리상담·교육 및 강의 전문가 임미애",
     ogDescription: "집단·개인상담 · 예방교육 · 관계회복 상담과 강의 · 강의 의뢰 안내",
     ogImage: "og_image.jpg",
   },
@@ -152,5 +152,5 @@ const SITE = {
     { src: "photos/activity_19.jpg", thumb: "photos/activity_19_thumb.jpg", caption: "부모교육 · 가평북중학교 학부모회 · 2022" },
     { src: "photos/activity_20.jpg", thumb: "photos/activity_20_thumb.jpg", caption: "드라마퍼실리테이션 교사연수 · 위례중학교 · 2019" },
   ],
-  footer: "심리상담·교육 전문가 임미애",
+  footer: "심리상담·교육 및 강의 전문가 임미애",
 };
