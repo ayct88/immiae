@@ -120,6 +120,21 @@
       '<img src="' + esc(g.thumb || g.src) + '" alt="' + esc(g.caption || "활동 사진") + '" loading="lazy" />' +
       "</button>"
     ).join("");
+    // 처음엔 8장만 보여 주고, 나머지는 '더보기'로 펼치기
+    const LIMIT = 8;
+    if (gallery.length > LIMIT) {
+      grid.classList.add("collapsed");
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "gallery-more";
+      more.textContent = "사진 더보기 (" + (gallery.length - LIMIT) + "장) ▾";
+      more.addEventListener("click", () => {
+        const open = grid.classList.toggle("collapsed") === false;
+        more.textContent = open ? "접기 ▴" : "사진 더보기 (" + (gallery.length - LIMIT) + "장) ▾";
+        if (!open) document.getElementById("gallery").scrollIntoView({ behavior: "smooth" });
+      });
+      grid.after(more);
+    }
   }
 
   const lb = $("lightbox");
