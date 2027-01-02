@@ -32,7 +32,7 @@
   // 월별로 묶어서 보여 주기 (period 앞의 "연도.월"로 자동 분류 — data.js 형식은 그대로)
   const monthOf = (p) => { const m = String(p || "").match(/\.(\d{1,2})/); return m ? parseInt(m[1], 10) : 0; };
   const renderItem = (it) => {
-    const range = String(it.period || "").includes("~") ? '<span class="m-range">' + esc(it.period) + "</span>" : "";
+    const range = "";
     let place = '<span class="m-place">' + esc(it.place) + "</span>";
     if (it.schools && it.schools.length) {
       place =
@@ -41,20 +41,15 @@
     }
     return '<li class="m-item"><span class="m-title">' + esc(it.title) + "</span>" + place + range + "</li>";
   };
-  // 연도 표시 없이 월별 목록으로만 (최신순). 4개월 이후는 '이전 달 더 보기'로 접힘.
-  const groups = {};
-  years.forEach((y) => (y.items || []).forEach((it) => {
-    const k = (parseInt(y.year, 10) || 0) * 100 + monthOf(it.period);
-    (groups[k] = groups[k] || []).push(it);
-  }));
-  const keys = Object.keys(groups).map(Number).sort((a, b) => b - a);
-  const html = keys.map((k) =>
-    '<div class="month"><div class="month-label">' + (k % 100 ? (k % 100) + "월" : "") + '</div><ul class="month-list">' +
-    groups[k].map(renderItem).join("") + "</ul></div>");
-  const body = html.length <= 4 ? html.join("") :
-    html.slice(0, 4).join("") +
-    '<details class="more-months"><summary><span class="lbl-open">더보기 ▾</span><span class="lbl-close">접기 ▴</span></summary>' +
-    html.slice(4).join("") + "</details>";
+  // 날짜 없이 강의 목록만 (최신순). 10개 이후는 '더보기'로 접힘.
+  const all = [];
+  years.forEach((y) => (y.items || []).slice().sort((p, q) => monthOf(q.period) - monthOf(p.period)).forEach((it) => all.push(it)));
+  const SHOW = 10;
+  const items = all.map(renderItem);
+  const body = '<ul class="month-list">' + items.slice(0, SHOW).join("") + "</ul>" +
+    (items.length > SHOW ?
+      '<details class="more-months"><summary><span class="lbl-open">더보기 ▾</span><span class="lbl-close">접기 ▴</span></summary><ul class="month-list">' +
+      items.slice(SHOW).join("") + "</ul></details>" : "");
   $("historyList").innerHTML = '<div class="year-panel card"><div class="months">' + body + "</div></div>";
 
   // 강의 의뢰 버튼
