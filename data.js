@@ -114,9 +114,9 @@ const SITE = {
   // example: true 이면 버튼에 "예시" 표시가 붙습니다. 실제 연락처로 바꾼 뒤 false 로 바꾸세요.
   // 카카오톡 url 은 카카오톡 채널 주소(예: https://pf.kakao.com/_xxxxx) 또는 오픈채팅 주소를 넣으세요.
   contact: {
-    phone:   { label: "전화",     value: "010-0000-0000",   example: true },
-    sms:     { label: "문자",     value: "010-0000-0000",   example: true },
-    email:   { label: "이메일",   value: "email@example.com", example: true },
+    phone:   { label: "전화",     value: "010-2336-0071",   example: false },
+    sms:     { label: "문자",     value: "010-2336-0071",   example: false },
+    email:   { label: "이메일",   value: "meae0721@hanmail.net", example: false },
     kakao:   { label: "카카오톡", value: "카카오톡 채널 주소", url: "", example: true },
     blog:    { label: "블로그",   value: "네이버 블로그", url: "https://m.blog.naver.com/meae0721", example: false },
   },
