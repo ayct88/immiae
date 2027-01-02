@@ -522,3 +522,10 @@ body { font-size: 15.5px; }
 .more-months[open] .lbl-open { display: none; }
 .more-months[open] .lbl-close { display: inline; }
 .more-months[open] > summary { order: 2; }
+
+/* ── 연락처 텍스트형 (2027-01-02) ── */
+.contact-text { grid-column: 1 / -1; list-style: none; margin: 0 0 4px; padding: 4px 4px; }
+.contact-text li { display: flex; align-items: baseline; gap: 14px; padding: 10px 0; border-bottom: 1px solid #e6dccb; }
+.contact-text li:last-child { border-bottom: 0; }
+.contact-text .ct-lbl { flex: 0 0 52px; font-size: 15px; font-weight: 700; color: #a08558; }
+.contact-text .ct-val { font-size: 20px; font-weight: 700; color: #1b2a4a; text-decoration: none; letter-spacing: 0.2px; word-break: break-all; }

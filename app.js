@@ -86,18 +86,26 @@
   // 실제 연락처를 넣을 때는 data.js 에서 값을 바꾸고 example: false 로 바꾸면 다시 보입니다.
   const visible = order.filter((k) => c[k] && !c[k].example);
   const hasRealContact = visible.some((k) => k !== "blog");
-  $("contactGrid").innerHTML = visible
+  // 전화·이메일은 한눈에 보이는 텍스트로, 블로그만 버튼으로
+  const textKeys = visible.filter((k) => k === "phone" || k === "email");
+  const textHtml = textKeys.length
+    ? '<ul class="contact-text">' + textKeys.map((k) => {
+        const x = c[k];
+        return '<li><span class="ct-lbl">' + esc(x.label) + '</span><a class="ct-val" href="' + esc(hrefFor[k](x)) + '">' + esc(x.value) + "</a></li>";
+      }).join("") + "</ul>"
+    : "";
+  const btnHtml = visible.filter((k) => k === "blog" || k === "kakao")
     .map((k) => {
       const x = c[k];
-      const ext = k === "blog" || k === "kakao" ? ' target="_blank" rel="noopener"' : "";
       return (
-        '<a class="contact-btn ' + k + '" href="' + esc(hrefFor[k](x)) + '"' + ext + ">" +
+        '<a class="contact-btn ' + k + '" href="' + esc(hrefFor[k](x)) + '" target="_blank" rel="noopener">' +
         '<span class="ico" aria-hidden="true">' + icons[k] + "</span>" +
         '<span class="lbl">' + esc(x.label) + "</span>" +
         '<span class="val">' + esc(x.value) + "</span></a>"
       );
     })
     .join("");
+  $("contactGrid").innerHTML = textHtml + btnHtml;
   $("contactNote").textContent = "";
   const lead = document.querySelector("#contact .contact-lead");
   if (lead && !hasRealContact) lead.textContent = "강의·상담 문의 연락처는 곧 안내됩니다.";
